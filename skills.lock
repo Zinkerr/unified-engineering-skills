@@ -1,0 +1,5 @@
+# Format: <repo><TAB><ref><TAB><path_hint>
+# ref: HEAD | 40-character commit SHA | tag
+# path_hint is informational; build.sh searches known skill locations.
+mattpocock/skills	HEAD	skills
+anthropics/skills	HEAD	skills

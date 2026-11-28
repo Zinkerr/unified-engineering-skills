@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "unified-engineering-skills",
+  "owner": {
+    "name": "Replace with your name",
+    "email": "you@example.com"
+  },
+  "metadata": {
+    "description": "Unified engineering skills: Matt Pocock workflow + Anthropic capabilities.",
+    "version": "1.0.0",
+    "pluginRoot": "./"
+  },
+  "plugins": [
+    {
+      "name": "unified-engineering-skills",
+      "source": "./",
+      "description": "Unified engineering skills for Claude Code and Codex.",
+      "version": "1.0.0",
+      "strict": true
+    }
+  ]
+}

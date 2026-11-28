@@ -1,0 +1,5 @@
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "Unified Setup"
+  short_description: "Configure issue tracker, domain docs, and document output."
