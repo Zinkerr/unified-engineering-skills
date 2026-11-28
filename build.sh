@@ -110,6 +110,10 @@ cp -R "$ROOT/orchestrator/.claude-plugin" "$OUTPUT/"
 mkdir -p "$OUTPUT/workflows"
 cp "$ROOT"/orchestrator/workflows/*.md "$OUTPUT/workflows/"
 cp "$ROOT/LICENSE" "$OUTPUT/LICENSE"
+mkdir -p "$OUTPUT/THIRD_PARTY_NOTICES"
+
+cp "$CACHE/mattpocock_skills/LICENSE" \
+   "$OUTPUT/THIRD_PARTY_NOTICES/Matt-Pocock-MIT-LICENSE.txt"
 
 total="$(find "$OUTPUT/skills" -name SKILL.md -type f | wc -l | tr -d ' ')"
 echo

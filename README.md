@@ -72,3 +72,16 @@ Override được nối vào cuối `SKILL.md` trong `dist/`. `check-drift.sh` s
 - Orchestrator và scripts: MIT.
 - Matt Pocock skills: license theo upstream (MIT theo thông tin dự án).
 - Anthropic skills: license theo từng skill/upstream; kiểm tra file LICENSE/NOTICE của commit được pin trước khi phân phối.
+
+## Independence and Attribution
+
+This is an independent integration project.
+
+Matt Pocock and Anthropic retain ownership of their
+respective original skills and materials.
+
+This project does not claim authorship of third-party
+skill content and does not imply endorsement by either party.
+
+Third-party components remain subject to their original
+licenses and copyright notices.
