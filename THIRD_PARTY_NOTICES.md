@@ -11,7 +11,7 @@ in `skills.lock` and copies selected skills into the ignored `dist/` folder.
 ## 1. Matt Pocock skills
 
 - Source: <https://github.com/mattpocock/skills>
-- Locked ref: `v1.3.2`
+- Locked commit: `d1478fcb140db0b93c0c8df17bcfd311844749d0` (release v1.3.2)
 - License: MIT (upstream repository license)
 - Copyright: remains with the original upstream copyright holder(s).
 

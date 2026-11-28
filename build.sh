@@ -67,8 +67,29 @@ while IFS=$'\t' read -r repo ref path_hint; do
   fi
 
   say "Fetch $repo @ $ref"
-  git -C "$dest" fetch --depth 1 origin "$ref" >/dev/null 2>&1 || fail "Không fetch được ref '$ref' từ $repo"
-  git -C "$dest" checkout --quiet --detach FETCH_HEAD
+  if [[ "$ref" =~ ^[0-9a-fA-F]{40}$ ]]; then
+    # GitHub may reject a fetch request that asks for an arbitrary SHA directly.
+    # First use an object already present in the clone; if the cache is shallow,
+    # fetch its history so an older commit reachable from an upstream branch exists locally.
+    if ! git -C "$dest" cat-file -e "${ref}^{commit}" 2>/dev/null; then
+      shallow="$(git -C "$dest" rev-parse --is-shallow-repository)"
+      if [[ "$shallow" == "true" ]]; then
+        say "  Cache là shallow clone; tải lịch sử upstream để tìm SHA đã pin"
+        git -C "$dest" fetch --unshallow origin >/dev/null 2>&1 || \
+          fail "Không thể tải đầy đủ lịch sử $repo để tìm SHA $ref"
+      else
+        git -C "$dest" fetch --all --tags origin >/dev/null 2>&1 || \
+          fail "Không thể cập nhật refs của $repo để tìm SHA $ref"
+      fi
+    fi
+    git -C "$dest" cat-file -e "${ref}^{commit}" 2>/dev/null || \
+      fail "SHA $ref không tồn tại trong lịch sử đã tải của $repo"
+    git -C "$dest" checkout --quiet --detach "$ref"
+  else
+    git -C "$dest" fetch --depth 1 origin "$ref" >/dev/null 2>&1 || \
+      fail "Không fetch được tag/ref '$ref' từ $repo"
+    git -C "$dest" checkout --quiet --detach FETCH_HEAD
+  fi
 
   resolved="$(git -C "$dest" rev-parse HEAD)"
   if [[ "$ref" =~ ^[0-9a-fA-F]{40}$ && "$resolved" != "$ref" ]]; then

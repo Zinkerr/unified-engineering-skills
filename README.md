@@ -51,10 +51,10 @@ Mặc định `core`. Nâng cấp chủ động. `scripts/measure-context.sh` d�
 
 | Upstream | Ref | Lý do |
 |---|---|---|
-| `mattpocock/skills` | `v1.3.2` | Bản phát hành MIT đã công bố. Build ghi lại commit SHA thực tế được checkout trong `dist/THIRD_PARTY_NOTICES/UPSTREAMS.lock`. |
+| `mattpocock/skills` | `d1478fcb140db0b93c0c8df17bcfd311844749d0` | Commit của bản phát hành MIT v1.3.2; pin bằng SHA bất biến. |
 | `anthropics/skills` | `2c5958ecac7cee2b583967a2c4981d0f4a75c579` | Commit cố định có giấy phép Apache 2.0 cho các skill Anthropic được chọn. |
 
-**Lưu ý về mức độ tái lập:** Anthropic được khóa bằng SHA 40 ký tự. Matt hiện được khóa bằng tag phát hành `v1.3.2`; tag ổn định hơn `HEAD` nhưng về mặt kỹ thuật vẫn có thể bị di chuyển. Sau lần build thành công đầu tiên, xem SHA thực tế trong `dist/THIRD_PARTY_NOTICES/UPSTREAMS.lock` và thay `v1.3.2` bằng SHA 40 ký tự đó để khóa bất biến hoàn toàn.
+**Mức độ tái lập:** Cả hai upstream đều được khóa bằng SHA commit 40 ký tự. Để cập nhật, hãy rà soát nội dung và giấy phép của từng skill rồi thay SHA có chủ đích; không dùng `HEAD` hoặc tag có thể bị di chuyển.
 
 Không cập nhật ref Anthropic một cách tự động. Các phiên bản upstream mới có thể thay đổi điều khoản giấy phép; build script sẽ từ chối skill Anthropic nếu `LICENSE.txt` không còn xác nhận Apache License 2.0.
 

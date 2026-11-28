@@ -1,7 +1,7 @@
 # Format: <repo><TAB><ref><TAB><path_hint>
 # ref: full 40-char commit SHA or a published tag. Do not use HEAD.
-# Matt Pocock: stable MIT release tag; resolved commit SHA is recorded at build time.
+# Matt Pocock: v1.3.2 release pinned to its immutable commit SHA.
 # Anthropic: exact commit where docx/pdf/pptx/xlsx moved to Apache-2.0.
 # Re-check each selected skill's LICENSE.txt before changing the Anthropic pin.
-mattpocock/skills	v1.3.2	skills
+mattpocock/skills	d1478fcb140db0b93c0c8df17bcfd311844749d0	skills
 anthropics/skills	2c5958ecac7cee2b583967a2c4981d0f4a75c579	skills
