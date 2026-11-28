@@ -1,42 +1,44 @@
 # Third-Party Notices
 
-Unified Engineering Skills is an independent project.
+Unified Engineering Skills is an independent integration project. It is not
+affiliated with, endorsed by, or sponsored by Matt Pocock or Anthropic.
 
-It is not affiliated with, endorsed by, or sponsored by
-Matt Pocock or Anthropic.
+This repository contains orchestration, build/install tooling, profiles, and
+configuration authored for this project. It does not commit upstream skill
+contents. The build downloads the upstream repositories at the refs recorded
+in `skills.lock` and copies selected skills into the ignored `dist/` folder.
 
-## 1. Matt Pocock Skills
+## 1. Matt Pocock skills
 
-Source:
-https://github.com/mattpocock/skills
+- Source: <https://github.com/mattpocock/skills>
+- Locked ref: `v1.3.2`
+- License: MIT (upstream repository license)
+- Copyright: remains with the original upstream copyright holder(s).
 
-License: MIT
+The build copies the upstream repository's `LICENSE` file into
+`dist/THIRD_PARTY_NOTICES/Matt-Pocock-MIT-LICENSE.txt`. Do not remove it from a
+redistributed build.
 
-Copyright remains with the original copyright holders.
+## 2. Anthropic skills
 
-The original MIT license must accompany any redistributed
-copies or substantial portions of these skills.
+- Source: <https://github.com/anthropics/skills>
+- Locked commit: `2c5958ecac7cee2b583967a2c4981d0f4a75c579`
+- Selected skills: `docx`, `pdf`, `pptx`, `xlsx`, `webapp-testing`, `mcp-builder`
+- License at this locked revision: Apache License 2.0 for the selected skills.
 
-## 2. Anthropic Skills
+Each selected skill's upstream `LICENSE.txt` is copied verbatim with the skill
+folder into `dist/skills/`. Preserve those files and the copyright/attribution
+notices when redistributing the build. If a future upstream revision changes a
+selected skill's license, `build.sh` will stop rather than silently distributing
+that skill under an unverified license.
 
-Source:
-https://github.com/anthropics/skills
+**Important revision note:** the Anthropic ref is intentionally fixed. Do not
+replace it with `HEAD` or a newer commit without reviewing the actual license
+file for every selected skill. A later upstream revision may carry different
+terms.
 
-Pinned revision:
-2c5958ecac7cee2b583967a2c4981d0f4a75c579
+## 3. License boundary
 
-License: Apache License 2.0
-
-Each selected skill retains its original LICENSE.txt file.
-
-Original copyright and attribution notices must be preserved.
-
-## 3. Original Project Components
-
-The original orchestration, configuration, workflows,
-and build/install scripts are maintained by Zinkerr.
-
-The project's MIT license applies only to the original
-components covered by that license.
-
-It does not replace or override any third-party license.
+The root `LICENSE` applies only to original project-authored components. It does
+not apply to Matt Pocock's or Anthropic's skill contents, and this project does
+not claim authorship of those contents.

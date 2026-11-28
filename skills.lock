@@ -1,5 +1,7 @@
 # Format: <repo><TAB><ref><TAB><path_hint>
-# ref: HEAD | 40-character commit SHA | tag
-# path_hint is informational; build.sh searches known skill locations.
-mattpocock/skills	HEAD	skills
-anthropics/skills	HEAD	skills
+# ref: full 40-char commit SHA or a published tag. Do not use HEAD.
+# Matt Pocock: stable MIT release tag; resolved commit SHA is recorded at build time.
+# Anthropic: exact commit where docx/pdf/pptx/xlsx moved to Apache-2.0.
+# Re-check each selected skill's LICENSE.txt before changing the Anthropic pin.
+mattpocock/skills	v1.3.2	skills
+anthropics/skills	2c5958ecac7cee2b583967a2c4981d0f4a75c579	skills

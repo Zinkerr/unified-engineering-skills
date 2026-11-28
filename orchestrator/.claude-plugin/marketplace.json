@@ -2,8 +2,7 @@
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "unified-engineering-skills",
   "owner": {
-    "name": "Replace with your name",
-    "email": "you@example.com"
+    "name": "Zinkerr"
   },
   "metadata": {
     "description": "Unified engineering skills: Matt Pocock workflow + Anthropic capabilities.",
